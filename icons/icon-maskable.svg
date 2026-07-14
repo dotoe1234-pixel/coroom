@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#25436b"/>
-      <stop offset="1" stop-color="#3d6e9e"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="#28466f"/>
   <!-- maskable safe zone: keep content inside the center ~80%-diameter circle -->
   <text x="256" y="272" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="66"
         letter-spacing="-1.5" fill="#ffffff" text-anchor="middle">coroom</text>
