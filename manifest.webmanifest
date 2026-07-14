@@ -1,0 +1,18 @@
+{
+  "name": "coroom - 회의실 예약",
+  "short_name": "coroom",
+  "description": "회의실 1~6번 예약 현황을 확인하고 빈 시간대를 눌러 바로 예약하는 사내 회의실 예약 시스템",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#25436b",
+  "theme_color": "#25436b",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

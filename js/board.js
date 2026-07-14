@@ -21,18 +21,43 @@ window.coroomBoard = (function () {
 
   // ---------- 데이터 로딩 ----------
 
-  async function loadRooms() {
-    const { data, error } = await client()
-      .from('rooms')
-      .select('id, room_no, name, capacity, location, is_active')
-      .eq('is_active', true)
-      .order('room_no', { ascending: true });
-    if (error) {
-      console.error('[coroom] 회의실 목록 조회 실패', error);
-      state.rooms = [];
-      return;
+  // 오프라인 대비: 마지막으로 성공한 조회 결과를 localStorage에 남겨, 네트워크 실패 시
+  // 빈 화면 대신 "마지막으로 본 화면"을 그대로 보여준다 (PWA 오프라인 요구사항).
+  const CACHE_ROOMS_KEY = 'coroom_cache_rooms_v1';
+  const cacheReservationsKey = (dateKey) => `coroom_cache_reservations_v1_${dateKey}`;
+
+  function readCache(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
     }
-    state.rooms = data || [];
+  }
+
+  function writeCache(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* 저장 공간 부족 등은 무시 - 캐시는 best-effort */
+    }
+  }
+
+  async function loadRooms() {
+    try {
+      const { data, error } = await client()
+        .from('rooms')
+        .select('id, room_no, name, capacity, location, is_active')
+        .eq('is_active', true)
+        .order('room_no', { ascending: true });
+      if (error) throw error;
+      state.rooms = data || [];
+      writeCache(CACHE_ROOMS_KEY, state.rooms);
+    } catch (err) {
+      // 오프라인 등으로 fetch 자체가 reject되는 경우도 포함해 캐시로 대체
+      console.error('[coroom] 회의실 목록 조회 실패 - 캐시된 마지막 목록으로 대체', err);
+      state.rooms = readCache(CACHE_ROOMS_KEY) || [];
+    }
     restoreRoomFilter();
   }
 
@@ -40,19 +65,20 @@ window.coroomBoard = (function () {
     const dayStart = utils.combineDateAndTime(dateKey, '00:00');
     const dayEnd = utils.addDays(dayStart, 1);
 
-    const { data, error } = await client()
-      .from('reservations')
-      .select('id, room_id, user_id, reserver_name, title, start_at, end_at, memo')
-      .lt('start_at', dayEnd.toISOString())
-      .gt('end_at', dayStart.toISOString())
-      .order('start_at', { ascending: true });
-
-    if (error) {
-      console.error('[coroom] 예약 목록 조회 실패', error);
-      state.reservations = [];
-      return;
+    try {
+      const { data, error } = await client()
+        .from('reservations')
+        .select('id, room_id, user_id, reserver_name, title, start_at, end_at, memo')
+        .lt('start_at', dayEnd.toISOString())
+        .gt('end_at', dayStart.toISOString())
+        .order('start_at', { ascending: true });
+      if (error) throw error;
+      state.reservations = data || [];
+      writeCache(cacheReservationsKey(dateKey), state.reservations);
+    } catch (err) {
+      console.error('[coroom] 예약 목록 조회 실패 - 캐시된 마지막 화면으로 대체', err);
+      state.reservations = readCache(cacheReservationsKey(dateKey)) || [];
     }
-    state.reservations = data || [];
   }
 
   // ---------- 회의실 필터 (PRD 2.6, 세션 내 상태 유지) ----------

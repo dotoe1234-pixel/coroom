@@ -578,11 +578,39 @@ button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 }
 .modal-actions-right { display: flex; gap: var(--space-2); margin-left: auto; }
 
+/* ---------- PWA 설치 안내 배너 ---------- */
+
+.pwa-install-banner {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  font-size: 0.85rem;
+}
+.pwa-install-text { flex: 1; line-height: 1.4; }
+.pwa-install-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+
 @media (max-width: 640px) {
   .board-controls { flex-direction: column; align-items: stretch; }
   .app-header { flex-direction: column; align-items: stretch; }
   .app-title { margin-right: 0; }
-  .auth-form input { min-width: 0; flex: 1; }
+  .auth-area { align-items: stretch; }
+  .auth-form { flex-direction: column; align-items: stretch; }
+  .auth-form input,
+  .auth-form button,
+  .auth-form .link-btn { width: 100%; min-width: 0; }
+  .pwa-install-banner { flex-direction: column; align-items: stretch; text-align: center; }
+  .pwa-install-actions { justify-content: center; }
 }
 
 /*
