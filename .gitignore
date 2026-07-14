@@ -1,0 +1,23 @@
+# 로컬 전용 Supabase 자격증명 override (실제 URL/anon key 로컬 테스트용)
+js/config.local.js
+
+# 환경변수/시크릿 파일
+.env
+.env.*
+!.env.example
+
+# 마이그레이션 스크립트 실행 결과물 (겹침/실패 로그)
+scripts/migration-output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local config (permissions, skills) - not project source
+.claude/

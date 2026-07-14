@@ -1,0 +1,4 @@
+# scripts/migrate-xlsx.py 전용 의존성 (운영 앱 코드와는 별개)
+openpyxl>=3.1
+supabase>=2.4
+tzdata>=2024.1

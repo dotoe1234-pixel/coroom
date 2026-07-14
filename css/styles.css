@@ -1,0 +1,605 @@
+/*
+  coroom design tokens
+  Base design system: "PipelinePro" (designmd.ai/chef/pipelinepro)
+  Adapted for a meeting-room reservation board — see notes at bottom of file.
+*/
+
+:root {
+  /* ---- typography ---- */
+  --font-display: "Outfit", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+
+  /* ---- spacing (4px base scale) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---- radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* ---- elevation ---- */
+  --shadow-subtle: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(24, 24, 27, 0.07), 0 2px 4px -2px rgba(24, 24, 27, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(24, 24, 27, 0.08), 0 4px 6px -4px rgba(24, 24, 27, 0.04);
+  --shadow-overlay: 0 20px 25px -5px rgba(24, 24, 27, 0.16), 0 8px 10px -6px rgba(24, 24, 27, 0.08);
+
+  /* ---- core palette (light) ---- */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-text: #18181b;
+  --color-muted: #71717a;
+  --color-muted-strong: #52525b;
+
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-active: #3730a3;
+  --color-primary-tint: #eef2ff;
+  --color-primary-ring: rgba(79, 70, 229, 0.16);
+
+  --color-secondary: #06b6d4;
+  --color-tertiary: #f97316;
+
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-warning: #ca8a04;
+  --color-warning-bg: #fff7ed;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-bg: #fef2f2;
+
+  /* ---- reservation status (board) ---- */
+  --status-upcoming-bg: #eef2ff;
+  --status-upcoming-fg: #4338ca;
+  --status-upcoming-border: #c7d2fe;
+  --status-progress-bg: #f0fdf4;
+  --status-progress-fg: #15803d;
+  --status-progress-border: #bbf7d0;
+  --status-ended-bg: #f4f4f5;
+  --status-ended-fg: #71717a;
+  --status-ended-border: #e4e4e7;
+  --status-empty-hover: #eef2ff;
+
+  /* ---- ownership accent (본인 예약 / 타인 예약) ---- */
+  --own-accent: #4f46e5;
+  --own-bg-boost: rgba(79, 70, 229, 0.06);
+  --other-accent: #a1a1aa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d0d10;
+    --color-surface: #17171b;
+    --color-surface-alt: #1f1f24;
+    --color-border: #2c2c33;
+    --color-border-strong: #3f3f47;
+    --color-text: #f4f4f5;
+    --color-muted: #a1a1aa;
+    --color-muted-strong: #c4c4cc;
+
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+    --color-primary-active: #c7d2fe;
+    --color-primary-tint: rgba(129, 140, 248, 0.14);
+    --color-primary-ring: rgba(129, 140, 248, 0.28);
+
+    --color-secondary: #22d3ee;
+    --color-tertiary: #fb923c;
+
+    --color-success: #4ade80;
+    --color-success-bg: rgba(34, 197, 94, 0.14);
+    --color-success-border: rgba(74, 222, 128, 0.35);
+    --color-warning: #fbbf24;
+    --color-warning-bg: rgba(202, 138, 4, 0.16);
+    --color-danger: #f87171;
+    --color-danger-hover: #fca5a5;
+    --color-danger-bg: rgba(239, 68, 68, 0.14);
+
+    --status-upcoming-bg: rgba(129, 140, 248, 0.16);
+    --status-upcoming-fg: #c7d2fe;
+    --status-upcoming-border: rgba(129, 140, 248, 0.3);
+    --status-progress-bg: rgba(74, 222, 128, 0.14);
+    --status-progress-fg: #86efac;
+    --status-progress-border: rgba(134, 239, 172, 0.3);
+    --status-ended-bg: #1f1f24;
+    --status-ended-fg: #8b8b95;
+    --status-ended-border: #2c2c33;
+    --status-empty-hover: rgba(129, 140, 248, 0.12);
+
+    --own-accent: #818cf8;
+    --own-bg-boost: rgba(129, 140, 248, 0.08);
+    --other-accent: #52525b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-primary-tint); color: var(--color-primary-active); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 헤더 ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: saturate(1.1) blur(8px);
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+  margin-right: auto;
+  color: var(--color-text);
+}
+
+.app-title-mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: var(--shadow-subtle);
+}
+
+.auth-area { display: flex; align-items: center; gap: var(--space-3); }
+.auth-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.auth-form input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  min-width: 9rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.auth-form input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.link-btn:hover { color: var(--color-secondary); }
+.login-status { font-size: 0.78rem; color: var(--color-muted); max-width: 16rem; }
+.auth-user-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-active);
+  border-radius: var(--radius-full);
+}
+
+/* ---------- 버튼 ---------- */
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+}
+button:hover { background: var(--color-surface-alt); border-color: var(--color-border-strong); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+#login-form button[type="submit"],
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+#login-form button[type="submit"]:hover,
+.btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn-primary:active { background: var(--color-primary-active); border-color: var(--color-primary-active); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger-bg);
+}
+.btn-danger:hover { background: var(--color-danger-bg); border-color: var(--color-danger); }
+
+.btn-secondary { background: transparent; }
+.btn-secondary:hover { background: var(--color-surface-alt); }
+
+#today-btn { font-weight: 600; }
+
+/* ---------- 본문 레이아웃 ---------- */
+
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+.board-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-1);
+}
+.date-nav button {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.6rem;
+}
+.date-nav button:hover { background: var(--color-surface-alt); border-radius: var(--radius-sm); }
+.date-nav input[type="date"] {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.room-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.room-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-muted-strong);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.room-filter-item:has(input:checked) {
+  background: var(--color-primary-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary-active);
+}
+.room-filter-item input[type="checkbox"] { accent-color: var(--color-primary); }
+
+.readonly-banner {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 35%, transparent);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin: 0 0 var(--space-4);
+}
+
+.board-date-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-3);
+}
+
+/* ---------- 예약 현황 보드 그리드 ---------- */
+
+.board-grid-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+}
+
+.board-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 680px;
+}
+
+.board-table th, .board-table td {
+  border: 1px solid var(--color-border);
+  padding: 0;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.time-col-header, .room-col-header {
+  background: var(--color-surface-alt);
+  color: var(--color-muted-strong);
+  padding: 0.65rem 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.room-col-header {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.time-col {
+  background: var(--color-surface-alt);
+  padding: 0.4rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.slot-cell {
+  min-width: 100px;
+  height: 2.7rem;
+  vertical-align: middle;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.slot-empty { cursor: pointer; }
+.slot-empty:hover { background: var(--status-empty-hover); box-shadow: inset 0 0 0 1px var(--color-primary-tint); }
+.slot-disabled { cursor: not-allowed; opacity: 0.55; }
+.slot-disabled:hover { background: none; box-shadow: none; }
+
+.slot-booked {
+  cursor: pointer;
+  padding: 0.35rem 0.5rem 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  position: relative;
+}
+.slot-title {
+  font-weight: 600;
+  line-height: 1.25;
+  font-size: 0.8rem;
+}
+.slot-reserver {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  margin-top: 0.15rem;
+}
+
+/* 예약 상태 (예정 / 진행 중 / 종료) */
+.status-upcoming { background: var(--status-upcoming-bg); color: var(--status-upcoming-fg); }
+.status-in-progress { background: var(--status-progress-bg); color: var(--status-progress-fg); }
+.status-ended { background: var(--status-ended-bg); color: var(--status-ended-fg); }
+
+/* 진행 중 예약은 살짝 강조 (좌측 라이브 표시) */
+.status-in-progress.slot-booked::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+}
+
+/* 소유권 구분: 본인 예약 vs 타인 예약 (좌측 accent border, PipelinePro 컴포넌트 가이드 참고) */
+.slot-booked.slot-mine {
+  box-shadow: inset 3px 0 0 var(--own-accent);
+  background-image: linear-gradient(to right, var(--own-bg-boost), transparent 40%);
+}
+.slot-booked.slot-mine .slot-title { color: var(--color-text); font-weight: 700; }
+.slot-booked.slot-mine .slot-title::after {
+  content: "내 예약";
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--own-accent);
+  vertical-align: middle;
+}
+.slot-booked.slot-other {
+  box-shadow: inset 3px 0 0 var(--other-accent);
+}
+.status-in-progress.slot-booked.slot-mine::before,
+.status-in-progress.slot-booked.slot-other::before {
+  left: 3px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+.legend-item { display: flex; align-items: center; gap: 0.4rem; }
+.legend-divider {
+  width: 1px;
+  height: 1rem;
+  background: var(--color-border);
+  display: inline-block;
+}
+.legend-swatch { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-sm); display: inline-block; }
+.legend-swatch.status-upcoming { background: var(--status-upcoming-bg); box-shadow: inset 0 0 0 1px var(--status-upcoming-border); }
+.legend-swatch.status-in-progress { background: var(--status-progress-bg); box-shadow: inset 0 0 0 1px var(--status-progress-border); }
+.legend-swatch.status-ended { background: var(--status-ended-bg); box-shadow: inset 0 0 0 1px var(--status-ended-border); }
+.legend-swatch.slot-empty-swatch { background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+.legend-swatch.legend-swatch-mine { background: var(--color-surface); box-shadow: inset 3px 0 0 var(--own-accent), inset 0 0 0 1px var(--color-border); }
+.legend-swatch.legend-swatch-other { background: var(--color-surface); box-shadow: inset 3px 0 0 var(--other-accent), inset 0 0 0 1px var(--color-border); }
+
+/* ---------- 모달 ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 18, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: var(--space-4);
+}
+
+.modal {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-overlay);
+  border: 1px solid var(--color-border);
+}
+
+.modal h3 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+}
+
+.modal-field { margin-bottom: var(--space-4); }
+.modal-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: 0.3rem;
+}
+.modal-static-value { font-weight: 600; font-size: 0.9rem; }
+
+.modal-field input[type="text"],
+.modal-field select,
+.modal-field textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.modal-field input[type="text"]:focus,
+.modal-field select:focus,
+.modal-field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+
+.modal-time-row { display: flex; gap: var(--space-3); }
+.modal-time-row > div { flex: 1; }
+
+.modal-readonly-notice {
+  font-size: 0.8rem;
+  color: var(--color-muted-strong);
+  background: var(--color-surface-alt);
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+}
+
+.modal-error {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-5);
+  gap: var(--space-2);
+}
+.modal-actions-right { display: flex; gap: var(--space-2); margin-left: auto; }
+
+@media (max-width: 640px) {
+  .board-controls { flex-direction: column; align-items: stretch; }
+  .app-header { flex-direction: column; align-items: stretch; }
+  .app-title { margin-right: 0; }
+  .auth-form input { min-width: 0; flex: 1; }
+}
+
+/*
+  ---------------------------------------------------------------------------
+  디자인 노트 (design rationale)
+  ---------------------------------------------------------------------------
+  기반 키트: PipelinePro (designmd.ai/chef/pipelinepro)
+  - CRM/파이프라인 보드용 시스템으로, "카드가 여러 단계를 거치는 보드"라는 구조가
+    coroom의 "회의실 x 시간 슬롯 그리드에서 예약 카드가 상태를 갖는" 구조와 직접 대응됨.
+  - 좌측 accent border로 카드 상태/소유권을 인코딩하라는 가이드를 그대로 채택하여
+    본인 예약(--own-accent, indigo) vs 타인 예약(--other-accent, neutral gray)을 구분.
+  - Primary indigo(#4F46E5)는 브랜드/인터랙션 전용, Success green은 "진행 중",
+    중립 회색은 "종료됨"에 사용해 상태 3종 + 소유권 2종을 배경색과 좌측 보더의
+    조합으로 명확히 분리 (총 6가지 조합이 서로 다른 시각 신호를 가짐).
+  - 타이포그래피: 헤딩/브랜드는 PipelinePro의 Outfit, 본문/데이터는 Inter를 사용하되,
+    한국어 텍스트가 대부분이므로 두 폰트 모두 한글 글리프가 없어 자동으로
+    "Malgun Gothic"/"Apple SD Gothic Neo"로 폴백되도록 스택을 구성함.
+  - spacing(4px 배수)·radius(4/8/12/9999)·shadow(subtle/md/lg/overlay) 스케일은
+    원본 키트 값을 그대로 사용.
+*/

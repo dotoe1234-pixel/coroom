@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coroom - 회의실 예약</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title"><span class="app-title-mark" aria-hidden="true"></span>coroom</h1>
+
+    <div id="auth-logged-out" class="auth-area" style="display:flex">
+      <form id="login-form" class="auth-form" data-mode="signin">
+        <input id="login-email-input" type="email" placeholder="사내 이메일" autocomplete="username" required />
+        <input id="login-name-input" type="text" placeholder="이름" autocomplete="name" style="display:none" />
+        <input id="login-password-input" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" minlength="6" required />
+        <button id="login-submit-btn" type="submit">로그인</button>
+        <button id="signup-toggle-btn" type="button" class="link-btn">계정이 없으신가요? 회원가입</button>
+      </form>
+      <span id="login-status" class="login-status"></span>
+    </div>
+
+    <div id="auth-logged-in" class="auth-area" style="display:none">
+      <span id="auth-user-label" class="auth-user-label"></span>
+      <button id="logout-btn" type="button">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="board-controls">
+      <div class="date-nav">
+        <button id="prev-day-btn" type="button" aria-label="전일">◀</button>
+        <input id="date-picker" type="date" />
+        <button id="next-day-btn" type="button" aria-label="익일">▶</button>
+        <button id="today-btn" type="button">오늘</button>
+      </div>
+
+      <div id="room-filter" class="room-filter"></div>
+    </section>
+
+    <p id="readonly-banner" class="readonly-banner" style="display:none">
+      지난 날짜는 조회만 가능합니다 (예약 생성 불가).
+    </p>
+
+    <h2 id="board-date-heading" class="board-date-heading"></h2>
+
+    <div id="board-grid" class="board-grid-wrapper"></div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="legend-swatch status-upcoming"></span>예약 완료</span>
+      <span class="legend-item"><span class="legend-swatch status-in-progress"></span>진행 중</span>
+      <span class="legend-item"><span class="legend-swatch status-ended"></span>종료됨</span>
+      <span class="legend-item"><span class="legend-swatch slot-empty-swatch"></span>예약 가능</span>
+      <span class="legend-divider" aria-hidden="true"></span>
+      <span class="legend-item"><span class="legend-swatch legend-swatch-mine"></span>내 예약</span>
+      <span class="legend-item"><span class="legend-swatch legend-swatch-other"></span>타인 예약</span>
+    </div>
+  </main>
+
+  <!-- 예약 생성/조회/수정 모달 (PRD 2.2, 2.3) -->
+  <div id="modal-backdrop" class="modal-backdrop" style="display:none">
+    <div id="reservation-modal" class="modal" role="dialog" aria-modal="true">
+      <h3 id="modal-heading">예약</h3>
+
+      <div class="modal-field">
+        <label>회의실</label>
+        <div id="modal-room-label" class="modal-static-value"></div>
+      </div>
+
+      <div class="modal-field">
+        <label>예약자</label>
+        <div id="modal-reserver-label" class="modal-static-value"></div>
+      </div>
+
+      <div class="modal-field">
+        <label for="modal-title-input">회의 제목</label>
+        <input id="modal-title-input" type="text" maxlength="100" placeholder="예: 주간 스프린트 회의" />
+      </div>
+
+      <div class="modal-field modal-time-row">
+        <div>
+          <label for="modal-start-select">시작</label>
+          <select id="modal-start-select"></select>
+        </div>
+        <div>
+          <label for="modal-end-select">종료</label>
+          <select id="modal-end-select"></select>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="modal-memo-input">메모 (선택)</label>
+        <textarea id="modal-memo-input" rows="2" maxlength="300"></textarea>
+      </div>
+
+      <p id="modal-readonly-notice" class="modal-readonly-notice" style="display:none"></p>
+      <p id="modal-error" class="modal-error" style="display:none"></p>
+
+      <div class="modal-actions">
+        <button id="modal-delete-btn" type="button" class="btn-danger" style="display:none">예약 취소</button>
+        <div class="modal-actions-right">
+          <button id="modal-close-btn" type="button" class="btn-secondary">닫기</button>
+          <button id="modal-save-btn" type="button" class="btn-primary">예약하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase JS UMD (CDN, 빌드 파이프라인 없음 - PRD 4.1) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+  <!-- 로컬 실제 자격증명 테스트용: js/config.local.js 생성 시 아래 주석을 해제하세요 (.gitignore 처리됨) -->
+  <!-- <script src="js/config.local.js"></script> -->
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/reservationForm.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
